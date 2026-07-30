@@ -1,55 +1,44 @@
 #!/usr/bin/env bash
+# shellcheck disable=SC1090,SC1091
+# SC1090: can't follow non-constant source (paths use $BASH_PRELUDE_ROOT).
+# SC1091: not following (sourced file not resolved at analysis time).
+# Disabled here because every module path is dynamic; shellcheck can't open them,
+# and we intentionally don't want entry to inline-analyze all tools/* on lint.
 
 BASH_PRELUDE_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 export BASH_PRELUDE_ROOT
 export BASH_PRELUDE_DEBUG="${BASH_PRELUDE_DEBUG:-0}"
 
-# shellcheck source=/dev/null
-source "$BASH_PRELUDE_ROOT/environment"
+# Use absolute paths via BASH_PRELUDE_ROOT — never relative ones.
+# This file is sourced (e.g. from ~/.bashrc), so relative paths resolve against
+# $PWD (the user's cwd), not against this file's directory. A cd/save-restore
+# dance would work but is fragile (early return, errors leave cwd wrong) and
+# can surprise modules that assume cwd is where the user was.
 
-# shellcheck source=/dev/null
+# init - don't move or delete this block
+source "$BASH_PRELUDE_ROOT/environment"
 source "$BASH_PRELUDE_ROOT/prompt"
-# shellcheck source=/dev/null
 source "$BASH_PRELUDE_ROOT/aliases"
 
 # tools — comment out what this machine does not need
-# shellcheck source=/dev/null
 source "$BASH_PRELUDE_ROOT/tools/locale"
-# shellcheck source=/dev/null
 source "$BASH_PRELUDE_ROOT/tools/brew"
-# shellcheck source=/dev/null
 source "$BASH_PRELUDE_ROOT/tools/bash-completion"
-# shellcheck source=/dev/null
 source "$BASH_PRELUDE_ROOT/tools/path-local"
-# shellcheck source=/dev/null
 source "$BASH_PRELUDE_ROOT/tools/kubectl"
-# shellcheck source=/dev/null
+source "$BASH_PRELUDE_ROOT/tools/k9s"
 source "$BASH_PRELUDE_ROOT/tools/nvm"
-# shellcheck source=/dev/null
 source "$BASH_PRELUDE_ROOT/tools/pyenv"
-# shellcheck source=/dev/null
 source "$BASH_PRELUDE_ROOT/tools/cargo"
-# shellcheck source=/dev/null
 source "$BASH_PRELUDE_ROOT/tools/bun"
-# shellcheck source=/dev/null
 source "$BASH_PRELUDE_ROOT/tools/deno"
-# shellcheck source=/dev/null
 source "$BASH_PRELUDE_ROOT/tools/go"
-# shellcheck source=/dev/null
 source "$BASH_PRELUDE_ROOT/tools/android"
-# shellcheck source=/dev/null
 source "$BASH_PRELUDE_ROOT/tools/ghcup"
-# shellcheck source=/dev/null
 source "$BASH_PRELUDE_ROOT/tools/fzf"
-# shellcheck source=/dev/null
 source "$BASH_PRELUDE_ROOT/tools/lmstudio"
-# shellcheck source=/dev/null
 source "$BASH_PRELUDE_ROOT/tools/coursier"
-# shellcheck source=/dev/null
 source "$BASH_PRELUDE_ROOT/tools/orbstack"
-# shellcheck source=/dev/null
 source "$BASH_PRELUDE_ROOT/tools/opam"
-# shellcheck source=/dev/null
 source "$BASH_PRELUDE_ROOT/tools/ngrok"
-# shellcheck source=/dev/null
 source "$BASH_PRELUDE_ROOT/tools/talos"
