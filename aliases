@@ -23,10 +23,61 @@ alias proj="cd ~/Documents/repos && lc"
 alias tmp="cd ~/Documents/repos/tmp && lc"
 alias priv="cd ~/Documents/private-repos && lc"
 
-alias upgrade="brew update && brew upgrade -y"
+upgrade() {
+  local ran=0
 
-# Enable "open shell on node" feature flag in k9s
-export K9S_FEATURE_GATE_NODE_SHELL=true
+  # Homebrew — macOS (primary), also Linuxbrew
+  if command -v brew &>/dev/null; then
+    ran=1
+    brew update && brew upgrade -y
+  fi
+  
+  # apt — Debian, Ubuntu, and derivatives
+  if command -v apt-get &>/dev/null; then
+    ran=1
+    sudo apt-get update && sudo apt-get upgrade -y
+  fi
+  
+  # dnf — Fedora, RHEL 8+, CentOS Stream, Alma/Rocky
+  if command -v dnf &>/dev/null; then
+    ran=1
+    sudo dnf upgrade -y
+  fi
+  
+  # yum — older RHEL/CentOS (7 and earlier); skip when dnf is present
+  if command -v yum &>/dev/null; then
+    ran=1
+    sudo yum update -y
+  fi
+  
+  # pacman — Arch Linux, Manjaro, EndeavourOS
+  if command -v pacman &>/dev/null; then
+    ran=1
+    sudo pacman -Syu --noconfirm
+  fi
+
+  # zypper — openSUSE, SLES
+  if command -v zypper &>/dev/null; then
+    ran=1
+    sudo zypper refresh && sudo zypper update -y
+  fi
+  
+  # snap — Ubuntu and other Linux distros with Snapcraft
+  if command -v snap &>/dev/null; then
+    ran=1
+    sudo snap refresh
+  fi
+  
+  # flatpak — many Linux distros (Flathub, etc.)
+  if command -v flatpak &>/dev/null; then
+    ran=1
+    flatpak update -y
+  fi
+
+  if [[ $ran -eq 0 ]]; then
+    echo "upgrade: no supported package manager found" >&2
+  fi
+}
 
 # Graphically Open Directory
 god() {
@@ -38,32 +89,3 @@ god() {
     xdg-open "$target" &>/dev/null
   fi
 }
-
-# TCAD = TeliaID
-#TCAD=kqc103
-#function bengzhan-ssh() {
-#  ssh -t ${TCAD}@appadmin@${1}@tspam-jump.ddc.teliasonera.net
-#}
-#function bengzhan-copy-file() {
-#  scp -O ${TCAD}@appadmin@${1}@tspam-jump.ddc.teliasonera.net:$2 $3
-#}
-#alias bengzhan-dev-f="bengzhan-copy-file bz601besedvcl01"
-#alias bengzhan-prod-f="bengzhan-copy-file bz602beseprcl01"
-#alias bengzhan-mgmt-f="bengzhan-copy-file bz602besemgm01"
-#alias bengzhan-route-prod-f="bengzhan-copy-file bz602beseprrn01"
-#alias bengzhan-dev="bengzhan-ssh bz601besedvcl01"
-#alias bengzhan-prod="bengzhan-ssh bz602beseprcl01"
-#alias bengzhan-no-dev="bengzhan-ssh bz701benodvcl01"
-#alias bengzhan-no-prod="bengzhan-ssh bz702benoprcl01"
-#alias bengzhan-mgmt="bengzhan-ssh bz602besemgm01"
-#alias bengzhan-route-prod="bengzhan-ssh bz602beseprrn01"
-
-# Lolo k8s Telepresence stubs
-#alias k8-quit="kubectl config use-context orbstack && telepresence quit"
-#alias k8-lolo-eu-1="kubectl config use-context lolo-prod && telepresence quit && telepresence connect"
-#alias k8-pvpc-dev="kubectl config use-context pvpc-dev && telepresence quit && telepresence connect"
-#alias k8-pvpc-prod="kubectl config use-context pvpc-prod && telepresence quit && telepresence connect"
-#alias k8-us-1="kubectl config use-context us-1 && telepresence quit"
-
-# defaults write .GlobalPreferences com.apple.mouse.scaling -1
-# eval "$(zellij setup --generate-auto-start bash)"
