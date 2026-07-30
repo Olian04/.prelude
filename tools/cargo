@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+#
+# Cargo / rustup env — Rust toolchain installer environment (~/.cargo/env).
+# Website: https://doc.rust-lang.org/cargo/
+# Repo:    https://github.com/rust-lang/cargo
+#          https://github.com/rust-lang/rustup
+#
+prelude_require_file cargo "$HOME/.cargo/env" || return 0
+# shellcheck source=/dev/null
+. "$HOME/.cargo/env"

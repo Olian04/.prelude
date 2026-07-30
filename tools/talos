@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+#
+# Talos Linux (talosctl) — Kubernetes-focused Linux OS; loads talosctl bash completion.
+# Website: https://www.talos.dev
+# Repo:    https://github.com/siderolabs/talos
+#
+prelude_require_tool talos talosctl || return 0
+eval "$(talosctl completion bash)"

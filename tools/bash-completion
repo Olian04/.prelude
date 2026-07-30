@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+#
+# bash-completion — programmable completion for Bash on Linux system installs.
+# (Homebrew's bash-completion is loaded from tools/brew instead.)
+# Website: https://github.com/scop/bash-completion
+# Repo:    https://github.com/scop/bash-completion
+#
+if shopt -oq posix 2>/dev/null; then
+  return 0
+fi
+if [[ -f /usr/share/bash-completion/bash_completion ]]; then
+  # shellcheck source=/dev/null
+  . /usr/share/bash-completion/bash_completion
+elif [[ -f /etc/bash_completion ]]; then
+  # shellcheck source=/dev/null
+  . /etc/bash_completion
+fi

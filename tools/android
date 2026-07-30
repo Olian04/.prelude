@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+#
+# Android SDK Platform-Tools (adb, fastboot, etc.) — adds ~/platform-tools to PATH.
+# Website: https://developer.android.com/tools/releases/platform-tools
+# Repo:    https://android.googlesource.com/platform/system/core (platform-tools upstream)
+#
+prelude_require_file android "$HOME/platform-tools" || return 0
+export PATH="$HOME/platform-tools:$PATH"

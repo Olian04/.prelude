@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+#
+# GHCup — installer and toolchain manager for Haskell (GHC, Cabal, HLS, Stack).
+# Website: https://www.haskell.org/ghcup/
+# Repo:    https://gitlab.haskell.org/haskell/ghcup-hs
+#
+prelude_require_file ghcup "$HOME/.ghcup/env" || return 0
+# shellcheck source=/dev/null
+. "$HOME/.ghcup/env"

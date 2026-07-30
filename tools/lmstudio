@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+#
+# LM Studio — local LLM desktop app; adds its CLI (lms) bin directory to PATH.
+# Website: https://lmstudio.ai
+# Docs:    https://lmstudio.ai/docs
+#
+prelude_require_file lmstudio "$HOME/.lmstudio/bin" || return 0
+export PATH="$PATH:$HOME/.lmstudio/bin"

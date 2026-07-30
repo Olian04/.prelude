@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+#
+# nvm — Node Version Manager; loads nvm.sh and optional bash completion.
+# Website: https://github.com/nvm-sh/nvm
+# Repo:    https://github.com/nvm-sh/nvm
+#
+: "${NVM_DIR:=$HOME/.nvm}"
+prelude_require_file nvm "$NVM_DIR/nvm.sh" || return 0
+export NVM_DIR
+# shellcheck source=/dev/null
+. "$NVM_DIR/nvm.sh"
+if [[ -s "$NVM_DIR/bash_completion" ]]; then
+  # shellcheck source=/dev/null
+  . "$NVM_DIR/bash_completion"
+fi
+
+# _nvmrc_hook() {
+#   if [[ $PWD == $PREV_PWD ]]; then
+#     return
+#   fi
+#   PREV_PWD=$PWD
+#   if [[ -f ".nvmrc" ]]; then
+#     nvm use
+#     NVM_DIRTY=true
+#   elif [[ $NVM_DIRTY = true ]]; then
+#     nvm use default
+#     NVM_DIRTY=false
+#   fi
+# }
+# if ! [[ "${PROMPT_COMMAND:-}" =~ _nvmrc_hook ]]; then
+#   PROMPT_COMMAND="_nvmrc_hook${PROMPT_COMMAND:+;$PROMPT_COMMAND}"
+# fi

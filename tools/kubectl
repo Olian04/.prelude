@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+#
+# kubectl — Kubernetes command-line tool; loads bash completion (also for alias k).
+# Website: https://kubernetes.io/docs/reference/kubectl/
+# Repo:    https://github.com/kubernetes/kubectl
+#
+prelude_require_tool kubectl || return 0
+# shellcheck disable=SC1090
+source <(kubectl completion bash)
+complete -o default -F __start_kubectl k

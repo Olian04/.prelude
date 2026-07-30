@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+#
+# Coursier — Scala/JVM artifact fetcher and launcher (cs).
+# Website: https://get-coursier.io
+# Repo:    https://github.com/coursier/coursier
+#
+: "${COURSIER_BIN:=$HOME/Library/Application Support/Coursier/bin}"
+prelude_require_file coursier "$COURSIER_BIN" || return 0
+export PATH="$PATH:$COURSIER_BIN"

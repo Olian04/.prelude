@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+#
+# OrbStack — fast Docker/Linux VMs on macOS; loads OrbStack shell integration.
+# Website: https://orbstack.dev
+# Docs:    https://docs.orbstack.dev
+#
+prelude_require_file orbstack "$HOME/.orbstack/shell/init.bash" || return 0
+# OrbStack init dereferences BASH_COMPLETION under nounset.
+: "${BASH_COMPLETION:=}"
+# shellcheck source=/dev/null
+. "$HOME/.orbstack/shell/init.bash" 2>/dev/null || :

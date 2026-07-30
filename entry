@@ -1,0 +1,55 @@
+#!/usr/bin/env bash
+
+BASH_PRELUDE_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+export BASH_PRELUDE_ROOT
+export BASH_PRELUDE_DEBUG="${BASH_PRELUDE_DEBUG:-0}"
+
+# shellcheck source=/dev/null
+source "$BASH_PRELUDE_ROOT/environment"
+
+# shellcheck source=/dev/null
+source "$BASH_PRELUDE_ROOT/prompt"
+# shellcheck source=/dev/null
+source "$BASH_PRELUDE_ROOT/aliases"
+
+# tools — comment out what this machine does not need
+# shellcheck source=/dev/null
+source "$BASH_PRELUDE_ROOT/tools/locale"
+# shellcheck source=/dev/null
+source "$BASH_PRELUDE_ROOT/tools/brew"
+# shellcheck source=/dev/null
+source "$BASH_PRELUDE_ROOT/tools/bash-completion"
+# shellcheck source=/dev/null
+source "$BASH_PRELUDE_ROOT/tools/path-local"
+# shellcheck source=/dev/null
+source "$BASH_PRELUDE_ROOT/tools/kubectl"
+# shellcheck source=/dev/null
+source "$BASH_PRELUDE_ROOT/tools/nvm"
+# shellcheck source=/dev/null
+source "$BASH_PRELUDE_ROOT/tools/pyenv"
+# shellcheck source=/dev/null
+source "$BASH_PRELUDE_ROOT/tools/cargo"
+# shellcheck source=/dev/null
+source "$BASH_PRELUDE_ROOT/tools/bun"
+# shellcheck source=/dev/null
+source "$BASH_PRELUDE_ROOT/tools/deno"
+# shellcheck source=/dev/null
+source "$BASH_PRELUDE_ROOT/tools/go"
+# shellcheck source=/dev/null
+source "$BASH_PRELUDE_ROOT/tools/android"
+# shellcheck source=/dev/null
+source "$BASH_PRELUDE_ROOT/tools/ghcup"
+# shellcheck source=/dev/null
+source "$BASH_PRELUDE_ROOT/tools/fzf"
+# shellcheck source=/dev/null
+source "$BASH_PRELUDE_ROOT/tools/lmstudio"
+# shellcheck source=/dev/null
+source "$BASH_PRELUDE_ROOT/tools/coursier"
+# shellcheck source=/dev/null
+source "$BASH_PRELUDE_ROOT/tools/orbstack"
+# shellcheck source=/dev/null
+source "$BASH_PRELUDE_ROOT/tools/opam"
+# shellcheck source=/dev/null
+source "$BASH_PRELUDE_ROOT/tools/ngrok"
+# shellcheck source=/dev/null
+source "$BASH_PRELUDE_ROOT/tools/talos"

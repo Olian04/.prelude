@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+#
+# path-local — prepends ~/.local/bin (user-local executables, XDG/file-hierarchy).
+# Spec: https://specifications.freedesktop.org/basedir-spec/latest/
+#       https://www.freedesktop.org/software/systemd/man/latest/file-hierarchy.html
+#
+prelude_require_file path-local "$HOME/.local/bin" || return 0
+export PATH="$HOME/.local/bin:$PATH"

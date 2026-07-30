@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+#
+# Bun — fast JavaScript runtime, bundler, and package manager.
+# Website: https://bun.sh
+# Repo:    https://github.com/oven-sh/bun
+#
+: "${BUN_INSTALL:=$HOME/.bun}"
+prelude_require_file bun "$BUN_INSTALL/bin" || return 0
+export BUN_INSTALL
+export PATH="$BUN_INSTALL/bin:$PATH"
+# [ -f "$HOME/.completions/bun.completions.bash" ] && source "$HOME/.completions/bun.completions.bash"

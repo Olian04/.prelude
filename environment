@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+
+# OS detection
+unset OS_IS_LINUX OS_IS_MACOS OS_IS_WINDOWS
+if [[ "${OSTYPE:-}" == linux-gnu* ]]; then
+  export OS_IS_LINUX=true
+elif [[ "${OSTYPE:-}" == darwin* ]]; then
+  export OS_IS_MACOS=true
+elif [[ "${OSTYPE:-}" == cygwin || "${OSTYPE:-}" == msys || "${OSTYPE:-}" == win32 ]]; then
+  export OS_IS_WINDOWS=true
+fi
+
+prelude_require_tool() {
+  local name="$1"
+  local bin="${2:-$1}"
+
+  if ! command -v "$bin" &>/dev/null; then
+    if [[ "${BASH_PRELUDE_DEBUG:-0}" == "1" ]]; then
+      echo "bash-prelude: skip ${name} (${bin} not installed)" >&2
+    fi
+    return 1
+  fi
+
+  PRELUDE_TOOL_BIN="$(command -v "$bin")"
+  PRELUDE_TOOL_PREFIX="$(dirname "$(dirname "$PRELUDE_TOOL_BIN")")"
+  export PRELUDE_TOOL_BIN PRELUDE_TOOL_PREFIX
+  return 0
+}
+
+prelude_require_file() {
+  local name="$1"
+  local path="$2"
+
+  if [[ ! -e "$path" ]]; then
+    if [[ "${BASH_PRELUDE_DEBUG:-0}" == "1" ]]; then
+      echo "bash-prelude: skip ${name} (missing ${path})" >&2
+    fi
+    return 1
+  fi
+  return 0
+}

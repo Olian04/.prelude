@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+#
+# Locale — sets UTF-8 language/ctype defaults for the shell (LANG, LC_CTYPE).
+# Spec:    https://pubs.opengroup.org/onlinepubs/9699919799/basedefs/V1_chap07.html
+# glibc:   https://www.gnu.org/software/libc/manual/html_node/Locales.html
+#
+export LANG=en_US.UTF-8
+export LC_CTYPE=en_US.UTF-8

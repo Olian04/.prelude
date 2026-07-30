@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+#
+# fzf — command-line fuzzy finder (key bindings and completion via ~/.fzf.bash).
+# Website: https://junegunn.github.io/fzf/
+# Repo:    https://github.com/junegunn/fzf
+#
+prelude_require_file fzf "$HOME/.fzf.bash" || return 0
+# shellcheck source=/dev/null
+. "$HOME/.fzf.bash"

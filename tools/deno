@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+#
+# Deno — secure JavaScript/TypeScript runtime.
+# Website: https://deno.com
+# Repo:    https://github.com/denoland/deno
+#
+: "${DENO_INSTALL:=$HOME/.deno}"
+prelude_require_file deno "$DENO_INSTALL/bin" || return 0
+export DENO_INSTALL
+export PATH="$DENO_INSTALL/bin:$PATH"

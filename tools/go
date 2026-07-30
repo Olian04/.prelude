@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+#
+# Go — adds the default user GOPATH/bin (~/go/bin) for installed Go tools.
+# Website: https://go.dev
+# Repo:    https://github.com/golang/go
+#
+prelude_require_file go "$HOME/go/bin" || return 0
+export PATH="$HOME/go/bin:$PATH"

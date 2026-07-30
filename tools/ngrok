@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+#
+# ngrok — secure tunnels to localhost; loads CLI bash completion.
+# Website: https://ngrok.com
+# Repo:    https://github.com/ngrok/ngrok (agent / related open-source components)
+#
+prelude_require_tool ngrok || return 0
+eval "$(ngrok completion)"

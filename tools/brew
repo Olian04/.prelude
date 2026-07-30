@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+#
+# Homebrew — macOS/Linux package manager; loads shellenv and brew bash-completion.
+# Website: https://brew.sh
+# Repo:    https://github.com/Homebrew/brew
+#
+
+# brew may not be on PATH until shellenv — probe common prefixes
+if ! command -v brew &>/dev/null; then
+  if [[ -x /opt/homebrew/bin/brew ]]; then
+    eval "$(/opt/homebrew/bin/brew shellenv)"
+  elif [[ -x /usr/local/bin/brew ]]; then
+    eval "$(/usr/local/bin/brew shellenv)"
+  else
+    prelude_require_tool brew || return 0
+  fi
+fi
+
+prelude_require_tool brew || return 0
+eval "$(brew shellenv)"
+
+brew_etc="$(brew --prefix)/etc"
+if [[ -r "${brew_etc}/profile.d/bash_completion.sh" ]]; then
+  # shellcheck source=/dev/null
+  . "${brew_etc}/profile.d/bash_completion.sh"
+fi

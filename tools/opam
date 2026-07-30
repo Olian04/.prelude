@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+#
+# opam — OCaml package manager; sources opam shell init.
+# Website: https://opam.ocaml.org
+# Repo:    https://github.com/ocaml/opam
+#
+prelude_require_file opam "$HOME/.opam/opam-init/init.sh" || return 0
+# shellcheck source=/dev/null
+. "$HOME/.opam/opam-init/init.sh" >/dev/null 2>&1

@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+#
+# pyenv — Python version manager; adds shims via `pyenv init`.
+# Website: https://github.com/pyenv/pyenv
+# Repo:    https://github.com/pyenv/pyenv
+#
+: "${PYENV_ROOT:=$HOME/.pyenv}"
+if ! command -v pyenv >/dev/null 2>&1; then
+  prelude_require_file pyenv "$PYENV_ROOT/bin/pyenv" || return 0
+  export PATH="$PYENV_ROOT/bin:$PATH"
+fi
+prelude_require_tool pyenv || return 0
+export PYENV_ROOT
+eval "$(pyenv init -)"
