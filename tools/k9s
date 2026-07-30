@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+#
+# k9s — terminal UI for Kubernetes clusters.
+# Website: https://k9scli.io
+# Repo:    https://github.com/derailed/k9s
+#
+prelude_require_tool k9s || return 0
+
+# Enable "open shell on node" feature flag
+export K9S_FEATURE_GATE_NODE_SHELL=true
