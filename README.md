@@ -32,3 +32,7 @@ bash tests/test_tools_path.sh
 bash tests/test_tools_fileinit.sh
 bash tests/test_tools_cli.sh
 ```
+
+## Related repos
+
+- [agent-prelude](https://github.com/Olian04/agent-prelude)
