@@ -1,4 +1,4 @@
-# dot-files
+# .prelude
 
 My dot-files for bash on Mac and Linux.
 
