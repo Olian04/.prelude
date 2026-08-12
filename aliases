@@ -6,6 +6,8 @@ alias alias-reload='. "$BASH_PRELUDE_ROOT/entry"'
 alias k='kubectl'
 alias code='cursor'
 alias ai='cursor-agent'
+alias alp='alpine-shell'
+alias net='netshoot-shell'
 
 alias ls='ls --color=auto'
 alias grep='grep --color=auto'
@@ -88,4 +90,114 @@ god() {
     # Freedesktop default handler (Nautilus, Dolphin, Thunar, …)
     xdg-open "$target" &>/dev/null
   fi
+}
+
+# Open shell inside a persistant alpine container
+alpine-shell() {
+  local name="${ALPINE_SHELL_NAME:-alpine-shell}"
+  local image="${ALPINE_SHELL_IMAGE:-alpine}"
+
+  if ! docker info >/dev/null 2>&1; then
+    echo "docker not available" >&2
+    return 1
+  fi
+
+  _alpine_shell_exec() {
+    if (($#)); then
+      local cmd
+      printf -v cmd '%q ' "$@"
+      docker exec -it "$name" bash -c "$cmd"
+    else
+      docker exec -it "$name" bash
+    fi
+  }
+
+  _alpine_shell_setup() {
+    docker exec "$name" sh -c '
+      set -e
+      apk add --no-cache bash jq
+      cat > /root/.bashrc <<'\''EOF'\''
+PS1='\''\[\033[01;32m\]\u@\h\[\033[00m\]: \[\033[01;34m\]\w\nλ\[\033[00m\] '\''
+export CLICOLOR=1
+export LSCOLORS=GxFxCxDxBxegedabagaced
+alias ls='\''ls --color=auto'\''
+alias grep='\''grep --color=auto'\''
+alias fgrep='\''fgrep --color=auto'\''
+alias egrep='\''egrep --color=auto'\''
+alias lc="clear && ls"
+alias la="ls -A"
+EOF
+    '
+  }
+
+  if docker inspect -f '{{.State.Running}}' "$name" 2>/dev/null | grep -qx true; then
+    _alpine_shell_exec "$@"
+    return
+  fi
+
+  if docker inspect "$name" >/dev/null 2>&1; then
+    docker start "$name" >/dev/null || return 1
+    _alpine_shell_exec "$@"
+    return
+  fi
+
+  docker run -d --name "$name" --hostname "$name" "$image" sleep infinity >/dev/null || return 1
+  _alpine_shell_setup || return 1
+  _alpine_shell_exec "$@"
+}
+
+# Open shell inside a persistant netshoot container
+netshoot-shell() {
+  local name="${NETSHOOT_NAME:-netshoot}"
+  local image="${NETSHOOT_IMAGE:-nicolaka/netshoot}"
+
+  if ! docker info >/dev/null 2>&1; then
+    echo "docker not available" >&2
+    return 1
+  fi
+
+  _netshoot_shell_exec() {
+    if (($#)); then
+      local cmd
+      printf -v cmd '%q ' "$@"
+      docker exec -it "$name" bash --noprofile -c "$cmd"
+    else
+      # non-login + --noprofile: skip /etc/profile + motd paths
+      docker exec -it "$name" bash --noprofile
+    fi
+  }
+
+  _netshoot_shell_setup() {
+    docker exec "$name" sh -c '
+      set -e
+      apk add --no-cache bash
+      touch /root/.hushlogin
+      cat > /root/.bashrc <<'\''EOF'\''
+PS1='\''\[\033[01;32m\]\u@\h\[\033[00m\]: \[\033[01;34m\]\w\nλ\[\033[00m\] '\''
+export CLICOLOR=1
+export LSCOLORS=GxFxCxDxBxegedabagaced
+alias ls='\''ls --color=auto'\''
+alias grep='\''grep --color=auto'\''
+alias fgrep='\''fgrep --color=auto'\''
+alias egrep='\''egrep --color=auto'\''
+alias lc="clear && ls"
+alias la="ls -A"
+EOF
+    '
+  }
+
+  if docker inspect -f '{{.State.Running}}' "$name" 2>/dev/null | grep -qx true; then
+    _netshoot_shell_exec "$@"
+    return
+  fi
+
+  if docker inspect "$name" >/dev/null 2>&1; then
+    docker start "$name" >/dev/null || return 1
+    _netshoot_shell_exec "$@"
+    return
+  fi
+
+  docker run -d --name "$name" --hostname "$name" "$image" sleep infinity >/dev/null || return 1
+  _netshoot_shell_setup || return 1
+  _netshoot_shell_exec "$@"
 }
