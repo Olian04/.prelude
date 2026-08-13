@@ -21,6 +21,15 @@ ff() {
   fzf --query="${1:-}" | xargs micro
 }
 
+
+tolower() {
+  { (($#)) && printf '%s\n' "$*" || cat; } | awk '{print tolower($0)}'
+}
+
+toupper() {
+  { (($#)) && printf '%s\n' "$*" || cat; } | awk '{print toupper($0)}'
+}
+
 alias proj="cd ~/Documents/repos && lc"
 alias tmp="cd ~/Documents/repos/tmp && lc"
 alias priv="cd ~/Documents/private-repos && lc"
